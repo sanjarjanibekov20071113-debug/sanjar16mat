@@ -1,0 +1,108 @@
+:root {
+  --gold: #ffcc00;
+  --gold-dark: #ff9900;
+  --bg: #0d0d0d;
+  --glass: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  margin: 0; background: var(--bg); color: white;
+  font-family: 'Poppins', sans-serif;
+  background-image: radial-gradient(circle at top right, #1a1a1a, #0d0d0d);
+  min-height: 100vh;
+}
+
+.glass {
+  background: var(--glass); backdrop-filter: blur(15px);
+  border: 1px solid var(--border); border-radius: 25px;
+}
+
+/* НАВИГАЦИЯ */
+.nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 15px 8%; position: sticky; top: 0; z-index: 1000;
+}
+.logo { font-size: 1.6rem; font-weight: 900; cursor: pointer; }
+.logo span { color: var(--gold); }
+
+.menu-links { display: flex; gap: 20px; }
+.menu-links span {
+  font-size: 0.9rem; font-weight: 500; cursor: pointer;
+  transition: 0.3s; opacity: 0.6; display: flex; align-items: center; gap: 5px;
+}
+.menu-links span:hover { opacity: 1; color: var(--gold); }
+.active-link { color: var(--gold) !important; opacity: 1 !important; border-bottom: 2px solid var(--gold); }
+
+/* КНОПКИ */
+.btn-main, .btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: black; border: none; padding: 18px 40px; border-radius: 18px;
+  font-weight: 800; font-size: 1.1rem; cursor: pointer;
+  transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 25px rgba(255, 204, 0, 0.2);
+  text-transform: uppercase; letter-spacing: 1px;
+}
+
+.btn-main:hover, .btn-gold:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 15px 35px rgba(255, 204, 0, 0.4);
+}
+
+.btn-gold-small {
+  background: var(--gold); border: none; padding: 10px 22px;
+  border-radius: 12px; font-weight: 700; cursor: pointer;
+}
+
+.btn-exit, .btn-sec {
+  background: rgba(255,255,255,0.05); color: white; border: 1px solid var(--border);
+  padding: 12px 25px; border-radius: 14px; cursor: pointer; transition: 0.3s;
+}
+.btn-sec:hover { background: rgba(255,255,255,0.1); border-color: var(--gold); }
+
+/* HERO */
+.hero { text-align: center; padding: 100px 20px; }
+.hero h1 { font-size: 4rem; line-height: 1.1; margin: 20px 0; font-weight: 900; }
+.hero h1 span { color: var(--gold); }
+.hero-badge { color: var(--gold); letter-spacing: 5px; font-size: 0.8rem; text-transform: uppercase; font-weight: bold; }
+.hero-sub { opacity: 0.5; font-size: 1.2rem; margin-bottom: 40px; }
+
+/* КАРТОЧКИ ЕДЫ */
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; margin-top: 30px; }
+.food-card { padding: 30px; text-align: center; border: 1px solid transparent; transition: 0.4s; }
+.food-card:hover { border-color: var(--gold); transform: translateY(-10px); background: rgba(255, 204, 0, 0.05); }
+.food-icon { font-size: 3.5rem; margin-bottom: 20px; }
+.food-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 25px; }
+
+/* КОРЗИНА И СТЕППЕР */
+.stepper { display: flex; align-items: center; gap: 15px; background: rgba(255,255,255,0.05); padding: 7px 15px; border-radius: 15px; }
+.stepper button { background: var(--gold); border: none; width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+.add-btn { background: none; border: 1px solid var(--gold); color: var(--gold); padding: 8px 18px; border-radius: 10px; cursor: pointer; transition: 0.3s; }
+.add-btn:hover { background: var(--gold); color: black; }
+
+.floating-cart {
+  position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+  width: 90%; max-width: 450px; padding: 20px 30px; display: flex; 
+  justify-content: space-between; align-items: center; cursor: pointer;
+  background: linear-gradient(135deg, rgba(255,204,0,0.9), rgba(255,153,0,0.9));
+  color: black; z-index: 1000; border-radius: 20px;
+}
+
+/* ИСТОРИЯ ЗАКАЗОВ */
+.order-row { padding: 20px; margin-bottom: 15px; border-left: 5px solid var(--gold); text-align: left; }
+.o-head { display: flex; justify-content: space-between; opacity: 0.7; font-size: 0.85rem; margin-bottom: 10px; }
+.o-status { color: var(--gold); font-weight: bold; }
+.o-body { font-size: 1.1rem; font-weight: 600; margin-bottom: 5px; }
+
+/* АНИМАЦИИ */
+.pulse { animation: pulse-animation 2s infinite; }
+@keyframes pulse-animation {
+  0% { box-shadow: 0 0 0 0 rgba(255, 204, 0, 0.5); }
+  70% { box-shadow: 0 0 0 20px rgba(255, 204, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 204, 0, 0); }
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+.inp { width: 100%; padding: 16px; margin: 12px 0; background: var(--glass); border: 1px solid var(--border); border-radius: 15px; color: white; box-sizing: border-box; outline: none; }
+.inp:focus { border-color: var(--gold); }
+.card { max-width: 480px; margin: 50px auto; padding: 45px; text-align: center; }
